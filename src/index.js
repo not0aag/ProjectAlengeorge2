@@ -1,2 +1,2 @@
-"// Main application entry point" 
-"console.log('Project setup complete!');" 
+// Main application entry point
+console.log('Project setup complete!');
