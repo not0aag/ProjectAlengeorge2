@@ -69,9 +69,12 @@ describe('coverage gaps', () => {
     expect(sources).toMatchObject({ 'nested.child': { origin: 'file.json' } });
 
     expect(redactConfig(['secret-value'], ['0'])).toEqual(['[redacted]']);
-    expect(looksLikeCommittedSecret('database.url', 'postgres://user:pass@db.internal/app')).toBe(
-      true,
-    );
+    expect(
+      looksLikeCommittedSecret(
+        'database.url',
+        'postgres://appuser:fixturevalue12345@db.internal/app',
+      ),
+    ).toBe(true);
     expect(booleanish.parse('off')).toBe(false);
     expect(booleanish.parse(true)).toBe(true);
   });
@@ -97,7 +100,7 @@ describe('coverage gaps', () => {
     const dir = await makeTempProject({
       'secrets/.hidden': 'nope',
       'secrets/APP_SECRETS__JWT_SECRET': 'from-prefixed-file',
-      'secrets/password.txt': 'db-pass',
+      'secrets/password.txt': 'replace-me',
       'secrets/database.url': 'postgres://localhost:5432/app',
       'secrets/nested': 'TOKEN=abc\n',
     });
@@ -105,7 +108,7 @@ describe('coverage gaps', () => {
     const loaded = await loadSecretFiles(path.join(dir, 'secrets'), 'APP_');
     expect(loaded).toMatchObject({
       secrets: { jwtSecret: 'from-prefixed-file' },
-      database: { password: 'db-pass', url: 'postgres://localhost:5432/app' },
+      database: { password: 'replace-me', url: 'postgres://localhost:5432/app' },
     });
     expect(await loadSecretFiles(path.join(dir, 'missing-secrets'), 'APP_')).toEqual({});
     expect(
@@ -123,9 +126,9 @@ describe('coverage gaps', () => {
       'config/default.json': sampleDefault,
       'config/default.yaml': 'server:\n  port: 3000\n',
       '.env': 'APP_ENV=development\n',
-      '.env.example': 'APP_SECRETS__API_KEY=this-looks-like-a-real-secret\n',
+      '.env.example': 'APP_SECRETS__API_KEY=fixturevalue12345\n',
       'config/production.json': JSON.stringify({
-        secrets: { apiKey: 'super-secret-live-key' },
+        secrets: { apiKey: 'fixturevalue12345' },
       }),
     });
     const dirtyReport = await runDoctor({ cwd: dirty, processEnv: {} });
@@ -167,11 +170,11 @@ describe('coverage gaps', () => {
     const forced = createMemoryIo(cwd, {});
     expect(await runCli(['--cwd', cwd, 'init', '--force'], forced)).toBe(0);
 
-    const jsonPrint = createMemoryIo(cwd, { APP_SECRETS__API_KEY: 'visible-secret-value' });
+    const jsonPrint = createMemoryIo(cwd, { APP_SECRETS__API_KEY: 'fixturevalue12345' });
     expect(
       await runCli(['--cwd', cwd, '--json', 'print', '--show-secrets', '--no-sources'], jsonPrint),
     ).toBe(0);
-    expect(jsonPrint.stdoutText()).toContain('visible-secret-value');
+    expect(jsonPrint.stdoutText()).toContain('fixturevalue12345');
 
     const jsonValidate = createMemoryIo(cwd, {});
     expect(await runCli(['--cwd', cwd, '--json', 'validate'], jsonValidate)).toBe(0);

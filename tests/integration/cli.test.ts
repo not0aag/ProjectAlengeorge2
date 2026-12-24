@@ -24,10 +24,10 @@ describe('CLI', () => {
     expect(await runCli(['--cwd', cwd, '--env', 'staging', 'validate'], validateIo)).toBe(0);
     expect(validateIo.stdoutText()).toContain('valid for staging');
 
-    const printIo = createMemoryIo(cwd, { APP_SECRETS__API_KEY: 'should-not-leak-value' });
+    const printIo = createMemoryIo(cwd, { APP_SECRETS__API_KEY: 'fixturevalue12345' });
     expect(await runCli(['--cwd', cwd, '--env', 'development', 'print'], printIo)).toBe(0);
     expect(printIo.stdoutText()).toContain(REDACTED);
-    expect(printIo.stdoutText()).not.toContain('should-not-leak-value');
+    expect(printIo.stdoutText()).not.toContain('fixturevalue12345');
 
     const diffIo = createMemoryIo(cwd, {});
     expect(await runCli(['--cwd', cwd, 'diff', 'development', 'production'], diffIo)).toBe(0);

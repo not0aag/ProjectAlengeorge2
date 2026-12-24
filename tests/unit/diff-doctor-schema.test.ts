@@ -77,12 +77,12 @@ describe('cli helpers', () => {
   it('formats print output with redaction and sources', async () => {
     const cwd = await makeTempProject({
       'config/default.json': sampleDefault,
-      '.env': 'APP_SECRETS__API_KEY=live-secret-value\n',
+      '.env': 'APP_SECRETS__API_KEY=fixturevalue12345\n',
     });
     const resolved = await loadConfig({ cwd, environment: 'development', processEnv: {} });
     const printed = formatPrint(resolved, { redact: true, sources: true, color: false });
     expect(printed).toContain(REDACTED);
-    expect(printed).not.toContain('live-secret-value');
+    expect(printed).not.toContain('fixturevalue12345');
     expect(printed).toContain('server.port');
     expect(formatBanner(resolved, '1.0.0')).toContain('Project setup complete!');
     expect(

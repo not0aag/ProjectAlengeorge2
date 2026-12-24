@@ -41,8 +41,8 @@ describe('redact', () => {
   it('redacts secret-looking keys and leaves ordinary values', () => {
     const redacted = redactConfig({
       server: { port: 3000 },
-      database: { url: 'postgres://user:pass@db/app', password: 'hunter2' },
-      secrets: { apiKey: 'abcd', jwtSecret: 'efgh' },
+      database: { url: 'postgres://localhost:5432/app', password: 'replace-me' },
+      secrets: { apiKey: 'replace-me', jwtSecret: 'replace-me' },
     });
     expect(redacted.server.port).toBe(3000);
     expect(redacted.database.url).toBe(REDACTED);
@@ -54,7 +54,7 @@ describe('redact', () => {
 
   it('detects likely committed secrets but ignores placeholders', () => {
     expect(looksLikeCommittedSecret('secrets.apiKey', 'replace-me')).toBe(false);
-    expect(looksLikeCommittedSecret('secrets.apiKey', 'super-secret-live-key')).toBe(true);
+    expect(looksLikeCommittedSecret('secrets.apiKey', 'fixturevalue12345')).toBe(true);
     expect(looksLikeCommittedSecret('server.port', 3000)).toBe(false);
   });
 });
