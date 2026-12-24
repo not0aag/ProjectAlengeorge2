@@ -1,0 +1,12 @@
+{
+  "app": {
+    "environment": "development"
+  },
+  "log": {
+    "level": "debug",
+    "pretty": true
+  },
+  "features": {
+    "hotReload": false
+  }
+}

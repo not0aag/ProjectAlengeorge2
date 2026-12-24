@@ -1,0 +1,79 @@
+{
+  "name": "configforge",
+  "version": "1.0.0",
+  "description": "Layered TypeScript configuration toolkit and CLI with schema validation, secret redaction, and multi-environment support.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alen George",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/not0aag/ProjectAlengeorge2.git"
+  },
+  "homepage": "https://github.com/not0aag/ProjectAlengeorge2#readme",
+  "bugs": {
+    "url": "https://github.com/not0aag/ProjectAlengeorge2/issues"
+  },
+  "keywords": [
+    "config",
+    "configuration",
+    "cli",
+    "zod",
+    "environment",
+    "dotenv",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "project-config": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/lib/index.d.ts",
+      "import": "./dist/lib/index.js"
+    },
+    "./cli": {
+      "types": "./dist/cli.d.ts",
+      "import": "./dist/cli.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "lint": "eslint . && prettier --check .",
+    "lint:fix": "eslint . --fix && prettier --write .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.build.json --noEmit",
+    "format": "prettier --write ."
+  },
+  "private": true,
+  "dependencies": {
+    "commander": "^14.0.3",
+    "picocolors": "^1.1.1",
+    "smol-toml": "^1.9.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^10.17.0",
+    "fast-check": "^4.11.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12"
+  }
+}

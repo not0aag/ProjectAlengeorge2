@@ -1,0 +1,24 @@
+{
+  "app": {
+    "name": "ProjectAlengeorge2",
+    "environment": "development",
+    "version": "1.0.0"
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 3000
+  },
+  "log": {
+    "level": "info",
+    "pretty": true
+  },
+  "database": {
+    "url": "postgres://localhost:5432/app",
+    "poolSize": 10
+  },
+  "features": {
+    "hotReload": false,
+    "metrics": false
+  },
+  "secrets": {}
+}
